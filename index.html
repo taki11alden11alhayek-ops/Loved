@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رند لسانك بتحبيني؟</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdbe9,#fff2eb);
+    overflow:hidden;
+}
+
+.card{
+    width:360px;
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+.cat{
+    font-size:90px;
+}
+
+h1{
+    color:#ff4f8b;
+    margin-top:10px;
+    margin-bottom:30px;
+    font-size:38px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:25px;
+    padding:15px 35px;
+    font-size:24px;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff4f8b;
+    color:white;
+    box-shadow:0 8px 20px rgba(255,79,139,.3);
+}
+
+#no{
+    background:#dcdcdc;
+    color:black;
+}
+
+#message{
+    display:none;
+    margin-top:20px;
+    font-size:42px;
+    color:#ff4f8b;
+    font-weight:bold;
+    animation:showMessage 1s forwards;
+}
+
+@keyframes showMessage{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.flower{
+    position:fixed;
+    pointer-events:none;
+    font-size:35px;
+    animation:explode 2.5s forwards;
+}
+
+@keyframes explode{
+
+    0%{
+        opacity:1;
+        transform:translate(0,0) scale(0);
+    }
+
+    100%{
+        opacity:0;
+        transform:
+        translate(var(--x),var(--y))
+        rotate(720deg)
+        scale(2.5);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="cat">🐱💕🐱</div>
+
+<h1>رند لسانك بتحبيني؟</h1>
+
+<div class="buttons">
+<button id="yes">إي</button>
+<button id="no">لا</button>
+</div>
+
+<div id="message">
+وانا كمان 😀❤️
+</div>
+
+</div>
+
+<script>
+
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const message = document.getElementById("message");
+
+let size = 1;
+let clicks = 0;
+
+function moveNo(){
+
+    const x =
+    Math.random() * (window.innerWidth - 120);
+
+    const y =
+    Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", ()=>{
+
+    clicks++;
+
+    size += 0.35;
+
+    yesBtn.style.transform =
+    `scale(${size})`;
+
+    if(clicks >= 6){
+
+        yesBtn.style.display="none";
+        noBtn.style.display="none";
+
+        createExplosion();
+
+        setTimeout(()=>{
+            message.style.display="block";
+        },2200);
+    }
+
+});
+
+function createExplosion(){
+
+    const emojis = [
+        "🌹","🌷","🌸","🌺",
+        "💖","❤️","💕","💘"
+    ];
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    for(let i=0;i<80;i++){
+
+        const flower =
+        document.createElement("div");
+
+        flower.className="flower";
+
+        flower.innerHTML =
+        emojis[Math.floor(
+        Math.random()*emojis.length)];
+
+        flower.style.left =
+        centerX + "px";
+
+        flower.style.top =
+        centerY + "px";
+
+        flower.style.setProperty(
+        "--x",
+        (Math.random()*1200 - 600)+"px"
+        );
+
+        flower.style.setProperty(
+        "--y",
+        (Math.random()*1200 - 600)+"px"
+        );
+
+        document.body.appendChild(flower);
+
+        setTimeout(()=>{
+            flower.remove();
+        },2500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
